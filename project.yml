@@ -1,0 +1,36 @@
+name: KEYNOVA
+options:
+  bundleIdPrefix: com.keynova
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  KEYNOVA:
+    type: application
+    platform: iOS
+    sources:
+      - path: iOS/App
+    dependencies:
+      - target: KEYNOVAKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.keynova.ios
+        PRODUCT_NAME: KEYNOVA
+        INFOPLIST_KEY_CFBundleDisplayName: KEYNOVA
+        GENERATE_INFOPLIST_FILE: YES
+  KEYNOVAKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: iOS/Keyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.keynova.ios.keyboard
+        PRODUCT_NAME: KEYNOVAKeyboard
+        INFOPLIST_FILE: iOS/Keyboard/Info.plist
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
